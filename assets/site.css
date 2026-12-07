@@ -160,6 +160,8 @@ h2 { font-size: clamp(30px,3.1vw,44px); line-height: 1.4; letter-spacing: -1.1px
 .progress-stages h3 { font-size: 22px; font-weight: 600; line-height: 1.5; margin: 13px 0; }
 .progress-stages li > p:last-child { font-size: 13px; line-height: 1.9; color: var(--muted); }
 .scope-note { font-size: 12px; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); }
+.scope-support { font-size: 14px; margin-top: 36px; padding: 18px 0 0 16px; border-top: 1px solid var(--line); box-shadow: inset 2px 0 0 var(--wine); max-width: 860px; }
+.scope-support + .scope-note { margin-top: 18px; }
 .faq { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 95px; padding-block: 88px; }
 .faq h2 { font-size: 34px; }
 details { border-bottom: 1px solid var(--line); }
@@ -280,7 +282,7 @@ details > p { font-size: 12px; line-height: 1.95; color: var(--muted); padding: 
   .scope-band > .page-width { padding-block: 48px; }
   .scope-heading h2, .faq h2 { font-size: 28px; }
   .progress-stages { grid-template-columns: minmax(0,1fr); gap: 24px; margin-top: 32px; }
-  .scope-note { margin-top: 24px; }
+  .scope-note, .scope-support { margin-top: 24px; }
   summary { padding-block: 20px; }
   .site-footer { padding-block: 32px; }
   .privacy-page { padding-block: 48px; }

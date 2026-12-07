@@ -67,7 +67,7 @@ node tools/check_website.cjs
 
 Run this from the repository root. It checks translation keys and placeholders, HTML bindings and metadata, IDs and ARIA references, links, responsive assets and JavaScript syntax. It does not replace browser checks of layout, focus, language changes and task interaction.
 
-The retained [Pages workflow](../.github/workflows/pages.yml) defines publication of `website/` through GitHub Pages. It remains disabled. Keep the three translations and privacy text aligned before a new deployment.
+The [Pages workflow](../.github/workflows/pages.yml) publishes `website/` through GitHub Pages. It runs on main-branch pushes that change the website. Keep the three translations and privacy text aligned before each push.
 
 ## Hosting when the app is usable
 
@@ -124,3 +124,9 @@ The three translations and privacy page reflect [ADR-009](../docs/adr/009-local-
 Browser checks covered the three languages at 320, 390, 600, 601, 850, 1100 and 1440 CSS pixels without page-wide horizontal overflow. Privacy pages passed at 390 and 1440 pixels in all three languages. Checks covered vertical and horizontal tab navigation, Home/End, task completion, state kept during language changes, reset, FAQ expansion and the privacy return link. Week scrolls within a 333 px panel at a 390 px viewport. The original illustration loaded in color. One closed preview tab was replaced to complete inspection.
 
 Repository, website and artwork checks passed. JavaScript-disabled rendering and reduced-motion behavior were inspected in source, not rechecked with browser settings. Screen-reader announcements and other browser engines remain unverified. These are website checks, not product release acceptance.
+
+### 2026-12-07 program selection note
+
+The progress section now has one short line in all three languages. It says that Kyushu University's Robert T. Huang Entrepreneurship Center (QREC) selected Cadence for Idea Challenge 2nd in December 2026. It also says that a small study with users is planned, and that Cadence stays an independent personal project, not an official university app. The line names no grant amount, adviser or school connection. Product claims, the preview and the privacy page are unchanged. See the [roadmap note](../docs/ROADMAP.md#qrec-idea-challenge-2nd) for the program limits.
+
+Repository, website and artwork checks passed. In a browser, the English line was checked at 1024 px, and the Japanese and Chinese lines at 375 px, with no page-wide horizontal overflow. Other widths, JavaScript-disabled rendering and screen readers were not rechecked.
