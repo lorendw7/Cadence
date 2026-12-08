@@ -8,21 +8,21 @@ Earlier publication decision (2026-11-18), now replaced. Keep the main site offl
 
 Planning update (2026-11-15): [ADR-015](../docs/adr/015-android-self-use-first.md) selects Android self-use first with ads deferred. ADR-014 retains the later desktop purchase hypothesis and excludes desktop/Web/site ads. Current public copy is still a concept presentation. Review any permanent all-platform-free or public-source promises in all three languages before a commercial offer is approved. This planning update does not publish site changes or change the existing Pages deployment.
 
-A static Japanese, English and Chinese introduction to Cadence, a general-purpose local time planner for work, learning and everyday life. The design uses pure white (#FFFFFF), graphite and a burgundy accent, with Cadence's independent C mark. A product preview leads the page; serif accents, fine rules and the original color artwork retain the journal identity. No school identity, university affiliation or particular occupation defines the audience.
+A static Japanese, English and Chinese introduction to Cadence, a general-purpose time planner for work, learning and everyday life, planned for the Web and Windows. The design uses pure white (#FFFFFF), graphite and a burgundy accent, with Cadence's independent C mark. A product preview leads the page; serif accents, fine rules and the original color artwork retain the journal identity. No school identity, university affiliation or particular occupation defines the audience.
 
 The product is in development. The current desktop learning app has basic in-memory tasks. The website uses fictional Today, Week and Tasks views to show the intended direction; it is not a working planner. Calls to action open the preview, product design or roadmap. Do not add download or released-feature claims without a verified release.
 
 ## Product direction
 
-Cadence remains a local time planner for work, study and daily life. Tasks, deadlines, personal plans, Today and Week are central. Useful direct editing comes first, and phone access makes the plan easier to use. Screenshot recognition is optional work only if demonstrated need justifies it. Use Windows as the development host, then validate shared saving/recovery and the direct planning flow on Android as the first self-use target. A complete Windows release, desktop focus package and Steam preparation are not prerequisites. Keep the phone trial free and ad-free. After reliable planning and initial self-use, the next Android phase adds a task-linked countdown and modest local session history; it does not require desktop compact mode, pins, scenes or music. Public-release review and any ad pilot follow that phase. iOS follows host/device readiness and Web is later. Other desktop releases still require native checks. The planned first-use flow explicitly offers Save on this device or Temporary use. Both choices require no account. Scheduling, tasks and chosen local saving must work offline. Before a saving choice, do not persist personal planner data. Temporary content is lost when the app closes; local saving is separate from a backup. These features are requirements, not delivered website behavior.
+Since 2026-12-07, [ADR-017](../docs/adr/017-web-client-and-java-service.md) and [ADR-018](../docs/adr/018-web-and-windows-production-releases.md) set the route. Cadence is a planner for work, study and daily life with two release targets from one Flutter codebase: the Web edition first, then the Windows edition through the Microsoft Store. Saved data lives on one Cadence server written in Java. Sign-in uses an outside identity provider, and Cadence stores no passwords. A guest can try the app without signing in; guest data stays in memory only. 1.0 contains tasks, plans, Today, Week, sign-in, saving, export and account deletion. Repeats, import and the focus countdown come after 1.0. The Web edition, the first Windows release and this site stay free and ad-free.
 
-[ADR-015](../docs/adr/015-android-self-use-first.md) prioritizes Android self-use after shared data safety. ADR-013 retains direct task, plan and repeat editing and the deferred-school boundary. Minimal time and room corrections, cancellation and restoration of one occurrence belong to the useful flow. Screenshot and CSV import remain deferred. The later optional cloud sync phase pairs with the Android review-banner pilot. The retained static site and the future Web planner have separate purposes. See [the product design](../docs/REDESIGN.md).
+School use and connections follow the staged route in [ADR-019](../docs/adr/019-school-use-and-connection-route.md). Under [ADR-020](../docs/adr/020-student-facing-layer-not-academic-system.md), any later university connection is read-only and never replaces or writes to an academic system. Public copy describes the aim as a better experience for students and does not criticize any university's systems. Nothing has been applied for. The static concept site and the future Web edition have separate purposes. See [the product scope](../docs/PRODUCT.md), [the roadmap](../docs/ROADMAP.md) and [the product design](../docs/REDESIGN.md).
 
 ## Files
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Landing page, fictional preview, local-use design, development stages and FAQ |
+| `index.html` | Landing page, fictional preview, planned data choices, development stages and FAQ |
 | `privacy.html` | Current website behavior, separate from planned application storage and connections |
 | `assets/site.css` | Responsive layout, focus styles and reduced-motion handling |
 | `assets/content.js` | All three translations, including metadata and accessible labels |
@@ -55,9 +55,9 @@ Week shows all seven days, Monday through Sunday. Today and Week share the same 
 
 ## Data and claims
 
-The website code stores only a language preference. It accepts fictional preview interactions. Review the chosen host's request logging and privacy terms before publication. Explain the website's behavior separately from the application's storage and account behavior. The retained privacy text describes the earlier GitHub Pages host.
+The website code stores only a language preference. It accepts fictional preview interactions. Explain the website's behavior separately from the application's storage and account behavior. The privacy text describes the current GitHub Pages host; review it again if the host changes.
 
-The first local release uses explicit Save and Cancel. Unsaved forms stay in memory and can be lost on a crash. Local files and private JSON backups are not encrypted. If an optional import is later included, show an editable review, uncertainty and possible duplicates, then save the confirmed records together. Screenshot recognition has no scheduled release gate. Any later cloud AI help needs separate consent and cost review; it is not required for local use. Show the destination and selected content before sending. Keys must never enter planner backups. Local saving does not automatically provide a backup. Temporary use must not leave persistent drafts or automatic backups. JSON exports contain private information, and deleting app data cannot remove exported files or copies shared elsewhere. Keep these claims aligned with implemented behavior.
+The planned app behavior on the site follows [APPLICATION.md](../docs/APPLICATION.md) and [DATA_PROTECTION.md](../docs/DATA_PROTECTION.md). Guest data stays in memory and is never sent to the server. Saving needs sign-in. Saved appears only after the server confirms a save, and a failed save keeps the input. A signed-in person can export all records as one JSON file. Account deletion removes live records at once; backups that still hold them expire after about 30 days, and exported files cannot be recalled. The site marks every one of these as planned, not implemented. Real personal data waits for a reviewed privacy notice and a production-ready server. Any later cloud AI help needs separate consent and cost review. Keep these claims aligned with implemented behavior.
 
 ## Checks and publication
 
@@ -70,6 +70,8 @@ Run this from the repository root. It checks translation keys and placeholders, 
 The [Pages workflow](../.github/workflows/pages.yml) publishes `website/` through GitHub Pages. It runs on main-branch pushes that change the website. Keep the three translations and privacy text aligned before each push.
 
 ## Hosting when the app is usable
+
+Older plan, kept for reference. It was written for the Android route. Hosting for the Web edition and the Cadence server now follows [OPERATIONS.md](../docs/OPERATIONS.md) and [RELEASE.md](../docs/RELEASE.md). Do not rent a server or buy a domain without a separate request.
 
 ### Publish the static site first
 
@@ -134,3 +136,17 @@ Repository, website and artwork checks passed. In a browser, the English line wa
 Later the same day, a credit line was added under it. QREC's rules for selected projects require two credit sentences on every web page or social media post about the project. The wording is QREC's own, so it stays in English in all three languages. The maintainer sends the page link to the QREC office. Keep the credit while the page mentions the program.
 
 On 2026-12-08 the QREC office asked for new wording and said the selection line can stay as it is. The credit now reads: "This project is supported by the Kyushu University Fund." and "Endorsed by the Robert T. Huang Entrepreneurship Center of Kyushu University (QREC)". The first wording, "Funded by the Kyushu University Foundation." and "Sponsored by Robert T. Huang Entrepreneurship center QREC of Kyushu University", is no longer used.
+
+### 2026-12-08 plan update
+
+The maintainer asked to bring the site in line with the current plan so the faculty adviser can review it. The copy now follows ADR-017 to ADR-020 in all three languages and replaces the local, Android-first description.
+
+- The hero says the Web edition comes first, then Windows. The three short promises are: on the Web, then Windows; free and ad-free, planned; try it without an account.
+- The data section explains planned guest use, sign-in to save, and export or account deletion. Each step says it is planned.
+- The progress stages describe 1.0 on the Web, then Windows, and the work that comes after 1.0.
+- A fifth FAQ asks whether Cadence connects to a university's systems. The answer: not in the first release; later only with that university's permission and through an official, read-only route; no school passwords; nothing applied for. The wording does not judge any university's systems.
+- The privacy page now covers guest use, sign-in and saving, export and deletion, outside services and school connections, all as plans. Its date is 8 December 2026.
+- The QREC line says "the planner" instead of "local planning". The credit sentences are unchanged.
+- Script and style links use a new version string, `20261208-plan`, so browsers load the new copy.
+
+The preview, layout and artwork are unchanged. The website and repository checks passed. In a browser, both pages loaded in all three languages with no empty text and no page-wide horizontal overflow at 320, 375, 600, 850, 1100 and 1440 CSS pixels. The English data section and the narrow Japanese progress section and FAQ were inspected by eye. Language switching, preview tabs, task interaction, JavaScript-disabled rendering and screen readers were not rechecked in this pass.
