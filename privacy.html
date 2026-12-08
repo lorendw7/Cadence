@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFFFFF">
 <title>データとプライバシー — Cadence</title>
-<meta name="description" content="現在の Cadence 紹介サイトの動作と、開発中のゲスト利用・サインイン・保存の設計について。">
+<meta name="description" content="Cadence の紹介サイトがいま実際にしていることと、開発中のゲスト利用・サインイン・保存の設計について説明します。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="データとプライバシー — Cadence">
-<meta property="og:description" content="現在の Cadence 紹介サイトの動作と、開発中のゲスト利用・サインイン・保存の設計について。">
+<meta property="og:description" content="Cadence の紹介サイトがいま実際にしていることと、開発中のゲスト利用・サインイン・保存の設計について説明します。">
 <meta property="og:url" content="https://lorendw7.github.io/Cadence/privacy.html">
 <link rel="canonical" href="https://lorendw7.github.io/Cadence/privacy.html">
 <link rel="alternate" hreflang="ja" href="https://lorendw7.github.io/Cadence/privacy.html?lang=ja">
@@ -17,23 +17,23 @@
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=20261208-plan">
-<script src="assets/content.js?v=20261208-plan" defer></script>
-<script src="assets/lang.js?v=20261208-plan" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=20261208-copy">
+<script src="assets/content.js?v=20261208-copy" defer></script>
+<script src="assets/lang.js?v=20261208-copy" defer></script>
 
 </head>
 <body data-page="privacy">
 <a class="skip-link" href="#main">本文へ / Skip to content / 跳至正文</a>
-<header class="site-header"><nav class="nav-shell" aria-label="Cadence"><a class="brand" href="index.html" data-language-link><img src="assets/icon-v2.svg" width="32" height="32" alt=""><span>Cadence</span></a><div class="nav-end"><div class="languages" role="group" hidden aria-label="表示言語" data-i18n-aria="lang.label"><button type="button" data-set="ja" aria-pressed="true">日本語</button><button type="button" data-set="en" aria-pressed="false">EN</button><button type="button" data-set="zh" aria-pressed="false">中文</button></div><a class="nav-app" href="index.html?lang=ja#preview" data-language-link><span data-i18n="nav.open">デザインを見る</span><span aria-hidden="true">↗</span></a></div></nav></header>
+<header class="site-header"><nav class="nav-shell" aria-label="Cadence"><a class="brand" href="index.html" data-language-link><img src="assets/icon-v2.svg" width="32" height="32" alt=""><span>Cadence</span></a><div class="nav-end"><div class="languages" role="group" hidden aria-label="表示言語" data-i18n-aria="lang.label"><button type="button" data-set="ja" aria-pressed="true">日本語</button><button type="button" data-set="en" aria-pressed="false">EN</button><button type="button" data-set="zh" aria-pressed="false">中文</button></div><a class="nav-app" href="index.html?lang=ja#preview" data-language-link><span data-i18n="nav.open">画面を試す</span><span aria-hidden="true">↗</span></a></div></nav></header>
 <main id="main" class="privacy-page page-width">
-  <div class="privacy-header"><p data-i18n="privacy.kicker" class="eyebrow">DATA &amp; PRIVACY</p><h1 data-i18n="privacy.title">データを、どう扱うか。</h1><p data-i18n="privacy.intro" class="section-lead">現在の紹介サイトの動作と、開発中の手帳アプリ（Web 版と Windows 版）の設計を分けて説明します。学習用アプリのタスクはメモリー内のみで、サインイン、日程管理、保存はまだ実装されていません。</p><p data-i18n="privacy.date" class="document-date">最終更新：2026年12月8日</p></div>
-  <div class="privacy-body"><section><h2 data-i18n="privacy.1.title">01 — 現在の紹介サイト</h2><p data-i18n="privacy.1.text">表示言語の選択だけを cadence-lang というキーでブラウザーの localStorage に保存します。架空のプレビューの操作結果は保存しません。個人の日程、タスクやアカウントを入力・アップロードする機能はありません。</p></section>
-    <section><h2 data-i18n="privacy.2.title">02 — ゲスト利用：設計</h2><p data-i18n="privacy.2.text">サインインせずに、ゲストとしてアプリを試せる設計です。ゲストの内容はメモリー内だけに置き、ページやウィンドウを閉じると消えます。アプリはそのことをはっきり表示し、ゲストの内容を「保存済み」とは表示しません。サインイン後に内容を確認して保存を選ばない限り、ゲストの内容を Cadence のサーバーへ送りません。これらは未実装です。</p></section>
-    <section><h2 data-i18n="privacy.3.title">03 — サインインと保存：設計</h2><p data-i18n="privacy.3.text">保存するには、外部の認証サービスでサインインします。最初の候補は Google です。Cadence はパスワードを保存しません。保存した予定やタスクは Cadence のサーバーに置き、各記録はひとつのアカウントに属します。サーバーはリクエストごとにそれを確認します。最初の公開では、保存に接続が必要です。サーバーが保存を確認したときだけ「保存済み」と表示し、失敗しても入力は残します。実際の個人データを預かるのは、確認済みのプライバシー方針と本番の準備が整ってからです。これらは未実装です。</p></section>
-    <section><h2 data-i18n="privacy.4.title">04 — 書き出しとアカウント削除：設計</h2><p data-i18n="privacy.4.text">いつでも、すべての記録をひとつの JSON ファイルとして書き出せる設計です。JSON は個人の予定やタスクを含む平文の控えで、公開共有用ではありません。アカウントを削除すると、すべてのセッションを終了し、アカウントと記録を稼働中のデータベースからすぐに消します。それらを含むサービスのバックアップは、約30日で期限切れになります。書き出したファイルや他の人に渡したコピーは削除できません。これらは未実装です。</p></section>
-    <section><h2 data-i18n="privacy.5.title">05 — 通信と外部サービス</h2><p data-i18n="privacy.5.text">現在のサイトは GitHub Pages で配信し、ホスティング側で IP アドレスなどの基本的なリクエスト情報が記録される場合があります。外部の解析、広告、リモートフォントは使っていません。将来のアプリは、サインインに認証サービスを、Cadence のサーバーにホスティング事業者を使います。実際のデータを預かる前に、それらの名前とデータの保存場所をプライバシー方針に記載します。</p></section>
-    <section><h2 data-i18n="privacy.6.title">06 — 学校との連携は、許可を得て後から</h2><p data-i18n="privacy.6.text">Cadence は学校のアカウントなしで使え、最初の公開には学校ログインや時間割の取り込みはありません。後に大学と連携する場合は、その大学の許可と、公式の読み取り専用のデータ経路が必要です。学校のパスワードを求めたり、学校のページを自動で読み取ったり、学務の記録を書き換えたりすることはありません。申請などはまだ行っていません。任意の AI 補助は別の将来研究であり、現在のサイトに送信機能はありません。</p></section>
-    <section><h2 data-i18n="privacy.7.title">07 — 問題を報告するとき</h2><p data-i18n="privacy.7.text">公開の GitHub Issue に個人の予定、パスワード、認証情報や個人データのファイルを添付しないでください。ブラウザーや OS、再現手順など、問題の説明に必要な情報だけを共有してください。</p></section>
+  <div class="privacy-header"><p data-i18n="privacy.kicker" class="eyebrow">DATA &amp; PRIVACY</p><h1 data-i18n="privacy.title">データを、どう扱うか。</h1><p data-i18n="privacy.intro" class="section-lead">このページでは、いま公開している紹介サイトが実際にしていることと、開発中のアプリ（Web 版と Windows 版）の設計を、分けて説明します。学習用アプリのタスクはメモリー内にしかなく、サインイン、予定の管理、保存はまだできていません。</p><p data-i18n="privacy.date" class="document-date">最終更新：2026年12月8日</p></div>
+  <div class="privacy-body"><section><h2 data-i18n="privacy.1.title">01 — いまの紹介サイト</h2><p data-i18n="privacy.1.text">ブラウザーの localStorage に保存するのは、cadence-lang というキーで記録する表示言語の選択だけです。架空のプレビューで操作した結果は保存しません。個人の予定やタスク、アカウント情報を入力・アップロードする機能もありません。</p></section>
+    <section><h2 data-i18n="privacy.2.title">02 — ゲスト利用（計画）</h2><p data-i18n="privacy.2.text">サインインしなくても、ゲストとしてアプリを試せるようにします。ゲストで入力した内容はメモリー内だけに置き、ページやウィンドウを閉じると消えます。アプリはそのことをはっきり伝え、ゲストの内容を「保存済み」と表示することはありません。サインインしたあとに内容を確かめて保存を選ばない限り、ゲストの内容を Cadence のサーバーへ送ることはありません。まだ実装していません。</p></section>
+    <section><h2 data-i18n="privacy.3.title">03 — サインインと保存（計画）</h2><p data-i18n="privacy.3.text">保存するには、外部の認証サービスでサインインします。最初の候補は Google です。Cadence がパスワードを保存することはありません。保存した予定やタスクは Cadence のサーバーに置き、記録はそれぞれひとつのアカウントだけに属します。サーバーはリクエストのたびに、そのことを確認します。最初の公開版では、保存にインターネット接続が必要です。「保存済み」と表示するのはサーバーが保存を確かめてからで、失敗しても入力した内容は残ります。実際の個人データを預かるのは、確認を終えたプライバシー方針と本番環境が整ってからです。まだ実装していません。</p></section>
+    <section><h2 data-i18n="privacy.4.title">04 — 書き出しとアカウント削除（計画）</h2><p data-i18n="privacy.4.text">いつでも、すべての記録をひとつの JSON ファイルとして書き出せるようにします。このファイルは個人の予定やタスクをそのまま読める形で含む控えで、人と共有するためのものではありません。アカウントを削除すると、すべてのログインを終了し、アカウントと記録を稼働中のデータベースからすぐに消します。それらが残っているサービスのバックアップも、約30日で期限切れになります。書き出したファイルや、他の人に渡したコピーまでは削除できません。まだ実装していません。</p></section>
+    <section><h2 data-i18n="privacy.5.title">05 — 通信と外部サービス</h2><p data-i18n="privacy.5.text">このサイトは GitHub Pages で配信しています。GitHub 側で、IP アドレスなどの基本的なリクエスト情報が記録されることがあります。外部の解析ツール、広告、リモートフォントは使っていません。将来のアプリでは、サインインに認証サービスを、Cadence のサーバーにホスティング事業者を使います。実際のデータを預かる前に、それらのサービス名とデータの保存場所を、このプライバシー方針に書きます。任意の AI 補助は別に検討する将来の研究テーマで、このサイトにデータを送る機能はありません。</p></section>
+    <section><h2 data-i18n="privacy.6.title">06 — 学校との連携（許可を得て、後から）</h2><p data-i18n="privacy.6.text">Cadence は学校のアカウントがなくても使えます。最初の公開版には、学校のログインや時間割の取り込みはありません。後に大学と連携する場合は、その大学の許可と、公式の読み取り専用のデータ経路が必要です。学校のパスワードを求めたり、学校のページを自動で読み取ったり、学務の記録を書き換えたりすることはありません。申請なども、まだ行っていません。</p></section>
+    <section><h2 data-i18n="privacy.7.title">07 — 問題を報告するとき</h2><p data-i18n="privacy.7.text">公開の GitHub Issue には、個人の予定、パスワード、認証情報、個人データのファイルを添付しないでください。共有するのは、ブラウザーや OS、再現の手順など、問題を説明するのに必要な情報だけにしてください。</p></section>
     <p class="privacy-actions"><a class="text-link" href="index.html?lang=ja" data-language-link><span aria-hidden="true">←</span><span data-i18n="footer.back">ホームに戻る</span></a><a class="text-link" href="https://github.com/lorendw7/Cadence">GitHub ↗</a></p>
   </div>
 </main>
