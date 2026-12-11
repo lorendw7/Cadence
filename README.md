@@ -1,18 +1,21 @@
 # Cadence website
 
-A static introduction to Cadence in Japanese, English and Chinese. Cadence is a general-purpose time planner for work, learning and everyday life, planned for the Web and Windows. The design uses pure white (#FFFFFF), graphite and a burgundy accent, with Cadence's independent C mark. A product preview leads the page; serif accents, fine rules and the original color artwork keep the journal identity. No school identity, university affiliation or particular occupation defines the site's copy. Under [ADR-022](../docs/DECISIONS.md), Kyushu University students are the main audience for design and testing, each by their own choice; Cadence stays general and independent, with no official status.
+Since 2026-12-11 this repository holds only Cadence's public concept site. The app's source is private; references below to the product documents (DECISIONS, PRODUCT, BACKLOG, SPRINT) and to the app repository's tools name documents in that private repository. The site is published by `.github/workflows/pages.yml` and checked by `tools/check_website.cjs`.
+
+
+A static introduction to Cadence in Japanese, English and Chinese. Cadence is a general-purpose time planner for work, learning and everyday life, planned for the Web and Windows. The design uses pure white (#FFFFFF), graphite and a burgundy accent, with Cadence's independent C mark. A product preview leads the page; serif accents, fine rules and the original color artwork keep the journal identity. No school identity, university affiliation or particular occupation defines the site's copy. Under ADR-022, Kyushu University students are the main audience for design and testing, each by their own choice; Cadence stays general and independent, with no official status.
 
 The product is in development. The current learning app runs on Windows and has basic in-memory tasks. The website uses fictional Today, Week and Tasks views to show the intended direction; it is not a working planner. Calls to action open the preview, product design or roadmap. Do not add download or released-feature claims without a verified release.
 
 ## Hosting status
 
-Since 2026-11-27 the repository is public again, and GitHub Pages serves the site at https://lorendw7.github.io/Cadence/ under [ADR-016](../docs/DECISIONS.md). The Pages workflow runs on main-branch pushes that change the website. The site was offline from 2026-11-15 to 2026-11-27. It stays a concept presentation: it has no download link and claims no released feature. Earlier publication decisions are in the [historical revisions](#publication-decisions-before-2026-11-27).
+Since 2026-11-27 the repository is public again, and GitHub Pages serves the site at https://lorendw7.github.io/Cadence/ under ADR-016. The Pages workflow runs on main-branch pushes that change the website. The site was offline from 2026-11-15 to 2026-11-27. It stays a concept presentation: it has no download link and claims no released feature. Earlier publication decisions are in the [historical revisions](#publication-decisions-before-2026-11-27).
 
 ## Product direction
 
-Since 2026-12-07, [ADR-017](../docs/DECISIONS.md) and [ADR-018](../docs/DECISIONS.md) set the route. Cadence is a planner for work, study and daily life with two release targets from one Flutter codebase: the Web edition first, then the Windows edition through the Microsoft Store. Saved data lives on one Cadence server written in Java. Sign-in uses an outside identity provider, and Cadence stores no passwords. A guest can try the app without signing in; guest data stays in memory only. Since 2026-12-08 ([ADR-022](../docs/DECISIONS.md)), 1.0 contains tasks, plans with bounded weekly repeats, single-occurrence corrections and class periods the person defines, Today, Week, sign-in, saving, export and account deletion. Phone browsers are a full 1.0 target, and the Web edition can be added to the home screen. Import and the focus countdown come after 1.0. The Web edition, the first Windows release and this site stay free and ad-free.
+Since 2026-12-07, ADR-017 and ADR-018 set the route. Cadence is a planner for work, study and daily life with two release targets from one Flutter codebase: the Web edition first, then the Windows edition through the Microsoft Store. Saved data lives on one Cadence server written in Java. Sign-in uses an outside identity provider, and Cadence stores no passwords. A guest can try the app without signing in; guest data stays in memory only. Since 2026-12-08 (ADR-022), 1.0 contains tasks, plans with bounded weekly repeats, single-occurrence corrections and class periods the person defines, Today, Week, sign-in, saving, export and account deletion. Phone browsers are a full 1.0 target, and the Web edition can be added to the home screen. Import and the focus countdown come after 1.0. The Web edition, the first Windows release and this site stay free and ad-free.
 
-School use and connections follow the staged route in [ADR-019](../docs/DECISIONS.md). Under [ADR-020](../docs/DECISIONS.md), any later university connection is read-only and never replaces or writes to an academic system. [ADR-024](../docs/DECISIONS.md) adds optional personal academic records after 1.0 and keeps an official record module as a long-term direction; the site does not describe either until it is scheduled. Public copy describes the aim as a better experience for students and does not criticize any university's systems. Nothing has been applied for. The static concept site and the future Web edition have separate purposes. See [the product scope](../docs/PRODUCT.md), [the roadmap](../docs/BACKLOG.md) and [the product design](../docs/PRODUCT.md).
+School use and connections follow the staged route in ADR-019. Under ADR-020, any later university connection is read-only and never replaces or writes to an academic system. ADR-024 adds optional personal academic records after 1.0 and keeps an official record module as a long-term direction; the site does not describe either until it is scheduled. Public copy describes the aim as a better experience for students and does not criticize any university's systems. Nothing has been applied for. The static concept site and the future Web edition have separate purposes. See the product scope, the roadmap and the product design.
 
 ## Page structure
 
@@ -35,7 +38,7 @@ Write each language as a native speaker would, not word for word from another la
 
 - Use one name for the product in each language, the one used in `hero.lead` (planner in English), and one name for the learning app, the one used in `scope.now.label`.
 - Say once per section that something is planned. Do not repeat "not implemented" in every sentence, and never write a planned feature as if it works.
-- Describe what works today only in the progress section and the FAQ. Keep it in line with [what the app does now](../docs/SPRINT.md#what-the-app-does-now).
+- Describe what works today only in the progress section and the FAQ. Keep it in line with what the app does now.
 - Section labels (the small capitals above headings) stay in English in all three languages, as part of the design.
 - Keep QREC's two credit sentences exactly as QREC wrote them, in English, in all three languages.
 - Edit `assets/content.js` first. Then copy the Japanese text into the matching elements of the HTML, so the page reads correctly without JavaScript. The website check compares the two. Raise the `?v=` version string on both pages so browsers load the new files.
@@ -57,7 +60,7 @@ Write each language as a native speaker would, not word for word from another la
 | `assets/social-card.png` | 1200 × 630 sharing card marked in development |
 | Browser icon files | Favicon and bookmark icons |
 
-Editable masters, generation scripts and the catalogue are in [the artwork library](../assets/README.md). The website needs no build step, remote font, third-party script, analytics or runtime service. The current source is ready for local preview.
+Editable masters, generation scripts and the catalogue are in the artwork library. The website needs no build step, remote font, third-party script, analytics or runtime service. The current source is ready for local preview.
 
 ## Local preview
 
@@ -79,7 +82,7 @@ Week shows all seven days, Monday through Sunday. Today and Week share the same 
 
 The website code stores only a language preference. It accepts fictional preview interactions. Explain the website's behavior separately from the application's storage and account behavior. The privacy text describes the current GitHub Pages host; review it again if the host changes.
 
-The planned app behavior on the site follows [guest use and sign-in](../docs/PRODUCT.md#guest-use-and-sign-in) and the [real-data checklist](../docs/PRODUCT.md#before-real-data). Guest data stays in memory and is never sent to the server. Saving needs sign-in. Saved appears only after the server confirms a save, and a failed save keeps the input. A signed-in person can export all records as one JSON file. Account deletion removes live records at once; backups that still hold them expire after about 30 days, and exported files cannot be recalled. The site marks every one of these as planned, not implemented. Real personal data waits for a reviewed privacy notice and a production-ready server. Any later cloud AI help needs separate consent and cost review. Keep these claims aligned with implemented behavior.
+The planned app behavior on the site follows guest use and sign-in and the real-data checklist. Guest data stays in memory and is never sent to the server. Saving needs sign-in. Saved appears only after the server confirms a save, and a failed save keeps the input. A signed-in person can export all records as one JSON file. Account deletion removes live records at once; backups that still hold them expire after about 30 days, and exported files cannot be recalled. The site marks every one of these as planned, not implemented. Real personal data waits for a reviewed privacy notice and a production-ready server. Any later cloud AI help needs separate consent and cost review. Keep these claims aligned with implemented behavior.
 
 ## Checks and publication
 
@@ -89,7 +92,7 @@ node tools/check_website.cjs
 
 Run this from the repository root. It checks translation keys and placeholders, HTML bindings and metadata, that the static HTML text matches the Japanese copy, IDs and ARIA references, links, responsive assets and JavaScript syntax. It does not replace browser checks of layout, focus, language changes and task interaction.
 
-The [Pages workflow](../.github/workflows/pages.yml) publishes `website/` through GitHub Pages. It runs on main-branch pushes that change the website. Keep the three translations and privacy text aligned before each push.
+The Pages workflow publishes `website/` through GitHub Pages. It runs on main-branch pushes that change the website. Keep the three translations and privacy text aligned before each push.
 
 ## Historical revisions
 
@@ -97,7 +100,7 @@ The dated entries below describe earlier revisions and checks. They do not overr
 
 ### Publication decisions before 2026-11-27
 
-Publication update (2026-11-27). The maintainer asked to make the source open again and put the concept site back online. Under [ADR-016](../docs/DECISIONS.md), the site is served by GitHub Pages from this repository. This replaces the 2026-11-18 wait for Android acceptance. The site stays a concept presentation: it has no download link and claims no released feature. The maintainer made the repository public and re-enabled Pages on 2026-11-27.
+Publication update (2026-11-27). The maintainer asked to make the source open again and put the concept site back online. Under ADR-016, the site is served by GitHub Pages from this repository. This replaces the 2026-11-18 wait for Android acceptance. The site stays a concept presentation: it has no download link and claims no released feature. The maintainer made the repository public and re-enabled Pages on 2026-11-27.
 
 Earlier publication decision (2026-11-18), now replaced. Keep the main site offline until Cadence is usable on Android under the planning acceptance gate. Revisit publication after the maintainer can plan ordinary work on the phone, keep confirmed records after a restart and restore a backup. The website stays a separate release. A download link needs an accepted package that readers can actually install.
 
@@ -105,13 +108,13 @@ Earlier planning update (2026-11-15), now replaced by ADR-017 and ADR-018 (see [
 
 ### Hosting plan from the Android route
 
-Older plan, kept for reference. It was written for the Android route. Hosting for the Web edition and the Cadence server now follows the [real-data checklist](../docs/PRODUCT.md#before-real-data). Do not rent a server or buy a domain without a separate request.
+Older plan, kept for reference. It was written for the Android route. Hosting for the Web edition and the Cadence server now follows the real-data checklist. Do not rent a server or buy a domain without a separate request.
 
 #### Publish the static site first
 
 1. Confirm the usable Android build and the scope of the public site. Before publishing, replace the old Pages canonical and share URLs with the selected public hostname. Links to the private GitHub repository or its documents need an approved public destination or a short public summary in the site. Keep Japanese, English and Chinese copy aligned. Update website privacy text for the chosen host. The app privacy policy is a separate document. If Play preparation needs its public URL sooner, review that narrow publication separately from the homepage.
 2. For a site-only launch, consider managed static hosting. Cloudflare Pages Direct Upload is one option. Prepare a local folder with the approved public HTML and assets from `website/`, with `index.html` at the root. Keep the README, private documents and Git files outside the upload. Select the intended public hostname before starting. For a custom subdomain, add the domain in Pages first, then add the DNS record with the current DNS provider if needed. See [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) and [custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/).
-3. Run the [repository checks](../tools/README.md) and review the website locally. After the approved deployment, verify HTTPS, homepage, privacy and support links, the three language variants, narrow and wide layouts, and the social preview. Verify download links with the actual public package. Save the deployed commit and last working site folder for rollback.
+3. Run the repository checks and review the website locally. After the approved deployment, verify HTTPS, homepage, privacy and support links, the three language variants, narrow and wide layouts, and the social preview. Verify download links with the actual public package. Save the deployed commit and last working site folder for rollback.
 
 #### Rent a server for a service when required
 
@@ -159,7 +162,7 @@ Repository, website and artwork checks passed. JavaScript-disabled rendering and
 
 ### 2026-12-07 program selection note
 
-The progress section now has one short line in all three languages. It says that Kyushu University's Robert T. Huang Entrepreneurship Center (QREC) selected Cadence for Idea Challenge 2nd in December 2026. It also says that a small study with users is planned, and that Cadence stays an independent personal project, not an official university app. The line names no grant amount, adviser or school connection. Product claims, the preview and the privacy page are unchanged. See the [roadmap note](../docs/DECISIONS.md#outside-commitments) for the program limits.
+The progress section now has one short line in all three languages. It says that Kyushu University's Robert T. Huang Entrepreneurship Center (QREC) selected Cadence for Idea Challenge 2nd in December 2026. It also says that a small study with users is planned, and that Cadence stays an independent personal project, not an official university app. The line names no grant amount, adviser or school connection. Product claims, the preview and the privacy page are unchanged. See the roadmap note for the program limits.
 
 Repository, website and artwork checks passed. In a browser, the English line was checked at 1024 px, and the Japanese and Chinese lines at 375 px, with no page-wide horizontal overflow. Other widths, JavaScript-disabled rendering and screen readers were not rechecked.
 
@@ -183,7 +186,7 @@ The preview, layout and artwork are unchanged. The website and repository checks
 
 ### 2026-12-08 copy revision
 
-The maintainer asked to reorganize the site and make its language more natural. The facts did not change, except where the copy lagged behind [ADR-022](../docs/DECISIONS.md).
+The maintainer asked to reorganize the site and make its language more natural. The facts did not change, except where the copy lagged behind ADR-022.
 
 - All three languages were rewritten for natural reading. Each language now uses one product name and one name for the learning app. "Planned" is said once per section instead of in almost every sentence.
 - The hero note now says that the features shown are planned. The three short promises no longer repeat that on their own.
