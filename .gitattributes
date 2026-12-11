@@ -1,0 +1,11 @@
+# Byte counts and copies of the app repository's artwork must match on every host.
+*.svg text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+.gitattributes text eol=lf
+LICENSE text eol=lf
