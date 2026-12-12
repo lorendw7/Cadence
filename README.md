@@ -5,7 +5,7 @@ Since 2026-12-11 this repository holds only Cadence's public concept site. The a
 
 A static introduction to Cadence in Japanese, English and Chinese. Cadence is a general-purpose time planner for work, learning and everyday life, planned for the Web and Windows. The design uses pure white (#FFFFFF), graphite and a burgundy accent, with Cadence's independent C mark. A product preview leads the page; serif accents, fine rules and the original color artwork keep the journal identity. No school identity, university affiliation or particular occupation defines the site's copy. Under ADR-022, Kyushu University students are the main audience for design and testing, each by their own choice; Cadence stays general and independent, with no official status.
 
-The product is in development. The current learning app runs on Windows and has basic in-memory tasks. The website uses fictional Today, Week and Tasks views to show the intended direction; it is not a working planner. Calls to action open the preview, product design or roadmap. Do not add download or released-feature claims without a verified release.
+The product is in development. Since 2026-12-12 Web 1.0 is the Web MVP; it is nearly built and tried only by its developer with made-up data. Nobody else is invited before 2.0 or later. The website uses fictional Today, Week and Tasks views to show the intended direction; it is not a working planner. Calls to action open the preview, product design or roadmap. Do not add download or released-feature claims without a verified release.
 
 ## Hosting status
 
@@ -27,7 +27,7 @@ The home page follows one path: what Cadence is, how it should feel, how data wi
 | Concept | `#essentials` | The three views as design intent. What works today is left to the progress section |
 | Every kind of day | none | The illustration and four kinds of time: work, learning, errands and rest |
 | Your data | `#your-data` | Planned guest use, sign-in to save, and export or deletion. The section says once, at its start, that this is the planned design |
-| Progress | `#progress` | Working now, planned for 1.0, after 1.0; then the QREC selection line, QREC's credit sentences and the note that this is a concept site |
+| Progress | `#progress` | In development (Web 1.0), planned (1.1, the timetable first), further on (1.2 to 2.0); then the QREC selection line, QREC's credit sentences and the note that this is a concept site |
 | FAQ | `#faq` | Free use, phones, offline use, saving in the preview, data sent, and university systems |
 
 The privacy page has seven numbered sections: the website today; guest use, sign-in and saving, and export and deletion, each marked planned; then outside services, school connections and reporting a problem.
@@ -36,7 +36,7 @@ The privacy page has seven numbered sections: the website today; guest use, sign
 
 Write each language as a native speaker would, not word for word from another language. Keep the three languages saying the same facts.
 
-- Use one name for the product in each language, the one used in `hero.lead` (planner in English), and one name for the learning app, the one used in `scope.now.label`.
+- Use one name for the product in each language, the one used in `hero.lead` (planner in English), and one name for the Web edition in development, the one used in `scope.now.label`.
 - Say once per section that something is planned. Do not repeat "not implemented" in every sentence, and never write a planned feature as if it works.
 - Describe what works today only in the progress section and the FAQ. Keep it in line with what the app does now.
 - Section labels (the small capitals above headings) stay in English in all three languages, as part of the design.
