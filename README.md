@@ -9,7 +9,7 @@ The product is in development. Since 2026-12-12 Web 1.0 is the Web MVP. It was f
 
 ## Hosting status
 
-Since 2026-11-27 the repository is public again, and GitHub Pages serves the site at https://lorendw7.github.io/Cadence/ under ADR-016. The Pages workflow runs on main-branch pushes that change the website. The site was offline from 2026-11-15 to 2026-11-27. It stays a concept presentation: it has no download link and claims no released feature. Earlier publication decisions are in the [historical revisions](#publication-decisions-before-2026-11-27).
+Since 2026-12-11 the site has its own public repository, `lorendw7/Cadence`. It took that name when the app repository became the private `lorendw7/cadence-app`; before then the site lived in the app repository's `website/` folder. GitHub Pages serves it at https://lorendw7.github.io/Cadence/ under ADR-016. `.github/workflows/pages.yml` runs `tools/check_website.cjs` on every push and pull request, and deploys on pushes to `main` or a manual run; only `index.html`, `privacy.html` and `assets/` are published. The site was offline from 2026-11-15 to 2026-11-27, while the app repository was private. It stays a concept presentation: it has no download link and claims no released feature. Earlier publication decisions are in the [historical revisions](#publication-decisions-before-2026-11-27).
 
 ## Product direction
 
